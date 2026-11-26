@@ -4,6 +4,7 @@
 import { store } from './store.js';
 import { layout, dashboard, transactions, transactionRows, budgets, goals, bills, calculator, allocationResults, projectionResult, expenseOptions, escapeHTML } from './views.js';
 import { renderCharts } from './charts.js';
+import { animatePage } from './animations.js';
 import { projectSavings, allocate, round } from './calc.js';
 
 const app = document.getElementById('app');
@@ -13,7 +14,7 @@ const toastEl = document.getElementById('toast');
 const ui = { search: '', category: '', showTransactionForm: false, goalEditing: null };
 
 const ROUTES = {
-  '/': state => dashboard(state),
+  '/': state => dashboard(state, ui),
   '/transactions': state => transactions(state, ui),
   '/budget': state => budgets(state),
   '/goals': state => goals(state, ui),
@@ -43,6 +44,7 @@ function toast(message) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
 }
 
+let lastPath = null;
 function render() {
   window.__shotReady = false;
   const path = route();
@@ -52,6 +54,12 @@ function render() {
   renderCharts(state);
   window.scrollTo(0, 0);
   window.__shotReady = true;
+  // Entrance motion only when the route actually changes; store updates
+  // (saving a budget, toggling a bill) re-render instantly instead.
+  if (path !== lastPath) {
+    lastPath = path;
+    animatePage();
+  }
 }
 
 // Live-refresh only the transaction rows while typing, so the search box keeps focus.
@@ -98,6 +106,11 @@ function handleAction(target) {
     store.setPreference('allocation', current);
     render();
     toast('Back to 50 / 30 / 20.');
+  } else if (action === 'reset-demo') {
+    if (window.confirm('Reset to the demo household? Your own transactions, budgets, goals and bills will be replaced by the fictional sample data.')) {
+      store.resetDemo();
+      toast('Demo household restored.');
+    }
   }
 }
 

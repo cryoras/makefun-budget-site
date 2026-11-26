@@ -74,4 +74,13 @@ export const store = {
     persist();
   },
   setPreference(key, value) { state.preferences[key] = value; persist(false); },
+  // Start over from the fictional demo household. Used by the "Reset demo
+  // data" button in the footer; wipes any transactions, budgets, goals and
+  // bills the visitor added themselves, so it is only ever called after a
+  // confirm() in main.js.
+  resetDemo() {
+    state = clone(SEED);
+    try { localStorage.removeItem(KEY); } catch { storageAvailable = false; }
+    persist();
+  },
 };

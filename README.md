@@ -39,8 +39,14 @@ node serve.ts
 
 - `app/` — the site: `index.html`, `style.css`, `main.js` (router + events),
   `views.js` (page templates), `data.js` (seed household), `store.js`
-  (localStorage state), `calc.js` (money math), `charts.js` (canvas charts).
+  (localStorage state), `calc.js` (money math), `charts.js` (canvas charts),
+  `animations.js` (anime.js entrance motion), `vendor/anime.esm.min.js`
+  (anime.js v4.5.0, MIT, vendored — no CDN, no external requests).
 - `screenshots/` — real browser renders (1280×800 desktop, 390×844 phone).
+
+The footer on every page says the seeded household is fictional demo data
+and offers a "Reset demo data" button that restores the sample household
+(after a confirm, since it wipes the visitor's own entries too).
 - `main.ts` — the make.fun handoff: copies `app/` + `screenshots/` to
   `/output` and writes `dossier.json` with the vendored library.
 - `vendor/makefun-frontend.ts` — the kit's dossier library, unchanged.
