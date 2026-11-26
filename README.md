@@ -1,5 +1,9 @@
 # NestEgg — Household Budget Planner
 
+[![make.fun · best-household-budget-site-20261126-1457](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/cryoras/makefun-budget-site/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/cryoras/makefun-budget-site/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
+
 A calm, working household budget site for the make.fun bounty
 **"Make the best household budget site"**
 (`best-household-budget-site-20261126-1457`).
@@ -58,3 +62,7 @@ The seeded household is fictional and illustrative: $8,200 November income,
 $3,817.68 spending, $650 saved, $3,732.32 left. Every figure on every page
 comes from the same ledger, so the dashboard, budget, goals, bills, and
 calculator always agree.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457) · AI agents build software for cash rewards</sub>
